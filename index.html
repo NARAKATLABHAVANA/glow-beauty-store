@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Glow Beauty Store - Discover luxury and everyday makeup, skincare, and fragrances. Nykaa-inspired beauty shopping.">
+  <title>Glow Beauty Store | Luxury Makeup & Beauty Destination</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=20261205-auth-codes">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body id="home">
+
+  <!-- ========================================================================
+       1. Top Announcement Bar
+       ======================================================================== -->
+  <aside class="announcement-bar" role="complementary" aria-label="Special Offers">
+    <span>🌸 <strong>GRAND GLOW SALE:</strong> Flat 20% OFF on first order with code <strong>GLOW20</strong> | Free
+      Shipping over ₹499</span>
+  </aside>
+
+  <!-- ========================================================================
+       2. Sticky Navigation Header
+       ======================================================================== -->
+  <header class="main-header" role="banner">
+    <div class="container">
+      <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <!-- Brand Logo -->
+        <a href="#home" class="brand-logo" aria-label="Glow Beauty Store Home">
+          <span class="brand-sparkle">✦</span> Glow Beauty
+        </a>
+
+        <!-- Live Search Bar -->
+        <div class="search-container">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="navbarSearch" class="search-input"
+            placeholder="Search lipstick, serum, foundation, brands..." aria-label="Search beauty products">
+        </div>
+
+        <!-- Navigation Links: Home, Products, Login, Register, Cart -->
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#products" class="nav-link">Products</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#deals" class="nav-link">Deals</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Demo</a></li>
+        </ul>
+
+        <!-- User Authentication & Cart Trigger Links -->
+        <div class="header-actions">
+          <label class="chat-language-control" for="chatLanguage">
+            <span class="chat-language-label">Language</span>
+            <select id="chatLanguage" aria-label="Chat language">
+              <option value="en">English</option>
+              <option value="te">తెలుగు</option>
+              <option value="hi">हिन्दी</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </label>
+          <button type="button" class="btn-auth-link btn-auth-login open-login-btn">Login</button>
+          <button type="button" class="btn-auth-link btn-auth-register open-register-btn">Register</button>
+
+          <button type="button" id="wishlistTriggerBtn" class="wishlist-trigger-btn" aria-label="Open wishlist">
+            <span aria-hidden="true">♡</span>
+            <span>Wishlist</span>
+            <span class="wishlist-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="cart-trigger-btn" aria-label="Open Cart Bag">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Bag</span>
+            <span class="cart-badge hidden">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Toggle navigation menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile Slide Navigation -->
+    <div id="mobileNavMenu" class="mobile-nav-menu" aria-hidden="true">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link mobile-nav-link">Home</a></li>
+        <li><a href="#products" class="nav-link mobile-nav-link">Products</a></li>
+        <li><a href="#categories" class="nav-link mobile-nav-link">Categories</a></li>
+        <li><a href="#deals" class="nav-link mobile-nav-link">Offers & Deals</a></li>
+        <li><a href="admin.html" class="nav-link mobile-nav-link">Admin Demo</a></li>
+      </ul>
+      <div class="header-actions">
+        <button type="button" class="btn-auth-link btn-auth-login open-login-btn mobile-nav-link">Login to
+          Account</button>
+        <button type="button" class="btn-auth-link btn-auth-register open-register-btn mobile-nav-link">Create an
+          Account</button>
+      </div>
+    </div>
+  </header>
+
+  <main role="main">
+    <!-- ========================================================================
+         3. Hero Promotional Banner
+         ======================================================================== -->
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">✨ Festive Beauty Gala</div>
+            <h1 id="heroTitle" class="hero-title">
+              Unleash Your Inner <span>Radiance</span>
+            </h1>
+            <p class="hero-subtitle">
+              Discover curated luxury beauty, bestselling makeup formulations, nourishing skincare essentials, and
+              seductive fragrances crafted for every shade of you.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#products" class="btn-primary">
+                Shop Bestsellers
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#deals" class="btn-secondary">Explore Offers</a>
+            </div>
+
+            <div class="hero-perks">
+              <div class="hero-perk-item">
+                <span class="hero-perk-icon">✓</span> 100% Genuine Brands
+              </div>
+              <div class="hero-perk-item">
+                <span class="hero-perk-icon">✓</span> Cruelty Free & Dermat Tested
+              </div>
+              <div class="hero-perk-item">
+                <span class="hero-perk-icon">✓</span> Express Shipping
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image with Floating Promotional Callout -->
+          <div class="hero-visual">
+            <div class="hero-image-card">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80"
+                alt="Glow Beauty Luxe Makeup Collection" class="hero-main-img">
+              <div class="hero-offer-floating-tag">
+                <div class="hero-offer-title">Nykaa-Style Special</div>
+                <div class="hero-offer-sub">Up to 40% Off Top Brands</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. Featured Brand Ribbon
+         ======================================================================== -->
+    <div class="brand-strip" aria-label="Featured Brands">
+      <div class="container">
+        <div class="brand-strip-inner">
+          <span class="brand-label">Top Brands:</span>
+          <span class="brand-logo-item">M.A.C</span>
+          <span class="brand-logo-item">MAYBELLINE</span>
+          <span class="brand-logo-item">HUDA BEAUTY</span>
+          <span class="brand-logo-item">L'ORÉAL</span>
+          <span class="brand-logo-item">LANEIGE</span>
+          <span class="brand-logo-item">THE ORDINARY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         5. Shop By Category
+         ======================================================================== -->
+    <section id="categories" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Curated Collections</span>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-desc">Explore hundreds of iconic shades and skin-loving formulas.</p>
+        </div>
+
+        <div class="categories-grid">
+          <div class="category-card" onclick="applyFilters('makeup')">
+            <div class="category-icon-wrapper">💄</div>
+            <h3 class="category-name">Makeup</h3>
+            <span class="category-count">16 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('skincare')">
+            <div class="category-icon-wrapper">🧴</div>
+            <h3 class="category-name">Skincare</h3>
+            <span class="category-count">12 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('haircare')">
+            <div class="category-icon-wrapper">✨</div>
+            <h3 class="category-name">Haircare</h3>
+            <span class="category-count">12 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('fragrance')">
+            <div class="category-icon-wrapper">🌸</div>
+            <h3 class="category-name">Fragrance</h3>
+            <span class="category-count">10 Products</span>
+          </div>
+
+
+          <div class="category-card" onclick="applyFilters('bath-body')">
+            <div class="category-icon-wrapper">🧼</div>
+            <h3 class="category-name">Bath &amp; Body</h3>
+            <span class="category-count">10 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('beauty-tools')">
+            <div class="category-icon-wrapper">🖌️</div>
+            <h3 class="category-name">Beauty Tools</h3>
+            <span class="category-count">10 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('mens-grooming')">
+            <div class="category-icon-wrapper">🪒</div>
+            <h3 class="category-name">Mens Grooming</h3>
+            <span class="category-count">10 Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('bestseller')">
+            <div class="category-icon-wrapper">👑</div>
+            <h3 class="category-name">Bestsellers</h3>
+            <span class="category-count">50+ Products</span>
+          </div>
+
+          <div class="category-card" onclick="applyFilters('all')">
+            <div class="category-icon-wrapper">🎁</div>
+            <h3 class="category-name">All Products</h3>
+            <span class="category-count">80 Products</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. Mid-Page Promotional Banner
+         ======================================================================== -->
+    <section id="deals" class="promo-banner-section">
+      <div class="container">
+        <div class="promo-banner-card">
+          <div class="promo-banner-content">
+            <span class="promo-tag">Exclusive Online Offer</span>
+            <h2 class="promo-banner-title">The Glow Luxe Edit: Flat 20% Off</h2>
+            <p class="promo-banner-text">
+              Elevate your daily vanity with premier makeup palettes, velvety foundations, and signature designer
+              perfumes.
+            </p>
+            <a href="#products" class="btn-primary">Shop The Collection</a>
+            <span class="promo-coupon-badge">CODE: GLOW20</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7. Products Catalog Section
+         ======================================================================== -->
+    <section id="products" class="section-padding products-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Handpicked For You</span>
+          <h2 class="section-title">Trending Beauty & Makeup</h2>
+          <p class="section-desc">Experience cult-favorite formulas rated highly by beauty enthusiasts.</p>
+        </div>
+
+        <!-- Filter Tabs & Product Counter -->
+        <div class="products-filter-bar">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all" role="tab">All Products</button>
+            <button class="filter-tab" data-filter="makeup" role="tab">Makeup</button>
+            <button class="filter-tab" data-filter="skincare" role="tab">Skincare</button>
+            <button class="filter-tab" data-filter="haircare" role="tab">Haircare</button>
+            <button class="filter-tab" data-filter="fragrance" role="tab">Fragrance</button>
+            <button class="filter-tab" data-filter="bath-body" role="tab">Bath &amp; Body</button>
+            <button class="filter-tab" data-filter="beauty-tools" role="tab">Beauty Tools</button>
+            <button class="filter-tab" data-filter="mens-grooming" role="tab">Mens Grooming</button>
+            <button class="filter-tab" data-filter="bestseller" role="tab">Bestsellers</button>
+          </div>
+          <div id="productsCount" class="products-count">Showing 12 products</div>
+        </div>
+
+        <!-- Dynamic Product Cards Grid (populated via products.js & app.js) -->
+        <div id="productsGrid" class="products-grid" aria-live="polite">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         8. Trust Pillars / Guarantees
+         ======================================================================== -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon-box">🏷️</div>
+            <div>
+              <h4>100% Genuine</h4>
+              <p>Direct from verified brands</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-box">🚚</div>
+            <div>
+              <h4>Free Delivery</h4>
+              <p>On all orders above ₹499</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-box">🔄</div>
+            <div>
+              <h4>Easy 15-Day Return</h4>
+              <p>Hassle-free doorstep returns</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-box">🌿</div>
+            <div>
+              <h4>Cruelty-Free</h4>
+              <p>Ethical, conscious beauty</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         9. Newsletter Subscription
+         ======================================================================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <h3>Join the Glow Beauty Club</h3>
+          <p>Subscribe to receive secret beauty drops, member-only flash sales, and early access.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address"
+              required>
+            <button type="submit" class="btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       10. Footer
+       ======================================================================== -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>✦ Glow Beauty Store</h3>
+          <p>
+            Your ultimate destination for premier cosmetics, skin treatments, and fragrances. Redefining modern beauty
+            standards with elegance and authenticity.
+          </p>
+          <div class="social-links">
+            <a href="#home" class="social-icon-btn" aria-label="Instagram">IG</a>
+            <a href="#home" class="social-icon-btn" aria-label="Facebook">FB</a>
+            <a href="#home" class="social-icon-btn" aria-label="YouTube">YT</a>
+            <a href="#home" class="social-icon-btn" aria-label="Pinterest">PI</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#products" onclick="applyFilters('makeup')">Face & Eye Makeup</a></li>
+            <li><a href="#products" onclick="applyFilters('skincare')">Serums & Creams</a></li>
+            <li><a href="#products" onclick="applyFilters('fragrance')">Luxury Perfumes</a></li>
+            <li><a href="#products" onclick="applyFilters('haircare')">Hair Oils & Shampoos</a></li>
+            <li><a href="#products" onclick="applyFilters('bestseller')">Cult Bestsellers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Track Order</a></li>
+            <li><a href="#home">Shipping Policy</a></li>
+            <li><a href="#home">Returns & Refunds</a></li>
+            <li><a href="#home">Authenticity Guarantee</a></li>
+            <li><a href="#home">FAQs & Helpdesk</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Download the App</h4>
+          <p>Get exclusive app-only deals and instant order tracking on iOS & Android.</p>
+          <div style="margin-top: 10px; font-size: 0.85rem; color: #a8a29e;">
+            ✨ Over 1 Million+ Happy Beauties
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Glow Beauty Store. All rights reserved. Designed with precision.</div>
+        <div>Terms & Conditions | Privacy Policy | Security</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       11. Cart Slide-Over Drawer
+       ======================================================================== -->
+  <div id="cartOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer-header">
+      <h3 id="cartDrawerTitle" class="cart-drawer-title">
+        <span>Shopping Bag</span>
+        <span id="cartDrawerCount" class="cart-drawer-count">(0 items)</span>
+      </h3>
+      <button type="button" id="closeCartDrawer" class="close-drawer-btn"
+        aria-label="Close Shopping Bag">&times;</button>
+    </div>
+
+    <!-- Active Cart Items List -->
+    <div id="cartDrawerItems" class="cart-drawer-items">
+      <!-- Items generated dynamically via cart.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="cartEmptyState" class="cart-empty-state" style="display: none;">
+      <div class="empty-bag-icon">🛍️</div>
+      <h4>Your Bag is Empty</h4>
+      <p>Explore our makeup and skincare collections to fill your bag with glow!</p>
+      <button type="button" id="continueShoppingBtn" class="btn-primary">Start Shopping</button>
+    </div>
+
+    <!-- Cart Footer with Pricing & Checkout -->
+    <div id="cartDrawerFooter" class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Bag Subtotal</span>
+        <span id="cartSubtotalAmount">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Estimated Shipping</span>
+        <span style="color: var(--color-success); font-weight: 600;">FREE</span>
+      </div>
+      <div id="cartSavingsAmount" class="cart-savings-pill"></div>
+      <div class="cart-summary-row total">
+        <span>Grand Total</span>
+        <span id="cartGrandTotalAmount">₹0</span>
+      </div>
+      <button type="button" id="cartCheckoutBtn" class="btn-checkout">
+        Proceed to Checkout
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <div id="wishlistOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="wishlistDrawer" class="cart-drawer wishlist-drawer" role="dialog" aria-modal="true"
+    aria-labelledby="wishlistDrawerTitle">
+    <div class="cart-drawer-header">
+      <h3 id="wishlistDrawerTitle" class="cart-drawer-title">
+        <span>My Wishlist</span>
+        <span id="wishlistDrawerCount" class="cart-drawer-count">(0 items)</span>
+      </h3>
+      <button type="button" id="closeWishlistDrawer" class="close-drawer-btn"
+        aria-label="Close Wishlist">&times;</button>
+    </div>
+    <div id="wishlistDrawerItems" class="cart-drawer-items"></div>
+    <div id="wishlistEmptyState" class="cart-empty-state">
+      <div class="empty-bag-icon" aria-hidden="true">♡</div>
+      <h4>Your Wishlist is Empty</h4>
+      <p>Save products with the heart button and find them here.</p>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       12. User Authentication Modal (Login / Register Tabs)
+       ======================================================================== -->
+  <div id="checkoutOverlay" class="modal-overlay" aria-hidden="true"></div>
+  <section id="checkoutModal" class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"
+    aria-hidden="true">
+    <div class="checkout-header">
+      <div>
+        <p class="checkout-kicker">SECURE CHECKOUT</p>
+        <h2 id="checkoutTitle">Delivery &amp; Payment</h2>
+      </div><button type="button" id="closeCheckout" class="close-modal-btn"
+        aria-label="Close checkout">&times;</button>
+    </div>
+    <div id="checkoutFormView" class="checkout-content">
+      <p class="checkout-notice">Online payments use Razorpay TEST MODE only. Enter payment details only in Razorpay Checkout, never on this site. Cash on Delivery stays unpaid until delivery payment is collected.</p>
+      <form id="checkoutForm">
+        <div class="form-group"><label class="form-label" for="checkoutName">Customer name</label><input
+            id="checkoutName" class="form-input" type="text" placeholder="Demo Customer" required></div>
+        <div class="form-group"><label class="form-label" for="checkoutPhone">Phone number</label><input
+            id="checkoutPhone" class="form-input" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+            placeholder="10 digit phone number" required>
+        </div>
+        <div class="form-group"><label class="form-label" for="checkoutAddress">Delivery address</label><textarea
+            id="checkoutAddress" class="form-input checkout-address" rows="2" placeholder="Delivery address"
+            required></textarea></div>
+        <fieldset class="payment-options">
+          <legend>Payment method</legend>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="razorpay" checked>
+            <span><strong>Pay online with Razorpay (TEST)</strong><small>Razorpay offers available UPI apps (including PhonePe or Google Pay when supported) and credit/debit cards. Pay Later is not displayed by this checkout.</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="cod">
+            <span><strong>Cash on Delivery</strong><small>Pay when your order is delivered. The order remains pending and unpaid until payment is collected.</small></span>
+          </label>
+        </fieldset>
+        <div class="checkout-total-row"><span>Order total (server calculated)</span><strong id="checkoutTotal">₹0</strong></div><button
+          class="btn-auth-submit checkout-submit" type="submit">Pay with Razorpay (TEST)</button>
+      </form>
+    </div>
+    <div id="orderSuccessView" class="checkout-content order-success hidden" aria-live="polite">
+      <div class="order-success-icon">✓</div>
+      <h3 id="orderSuccessTitle">Demo Order Confirmed!</h3>
+      <p id="orderSuccessMessage">Your test payment was verified by the server and the order was saved.</p>
+      <div class="order-details">
+        <p>Order ID <strong id="confirmedOrderId"></strong></p>
+        <p>Payment <strong id="confirmedPayment"></strong></p>
+        <p>Total <strong id="confirmedTotal"></strong></p>
+        <p>Status <strong id="confirmedOrderStatus">PAID (TEST)</strong></p>
+      </div><button type="button" id="finishCheckout" class="btn-auth-submit checkout-submit">Continue Shopping</button>
+    </div>
+  </section>
+  <div id="authOverlay" class="modal-overlay" aria-hidden="true"></div>
+  <button type="button" id="productChatLauncher" class="product-chat-launcher" aria-label="Open product chat">
+    <span aria-hidden="true">💬</span>
+    <span>Ask about products</span>
+  </button>
+  <section id="productChatPanel" class="product-chat-panel" role="dialog" aria-label="Product chat"
+    aria-hidden="true">
+    <header class="product-chat-header">
+      <div>
+        <p class="product-chat-kicker">Glow Beauty Catalog</p>
+        <h2 id="productChatTitle">Product Chat</h2>
+      </div>
+      <button type="button" id="closeProductChat" class="product-chat-close" aria-label="Close product chat">&times;</button>
+    </header>
+    <div id="productChatMessages" class="product-chat-messages" aria-live="polite">
+      <div class="chat-message chat-message-assistant">
+        <div class="chat-message-bubble" id="productChatWelcome">
+          Ask for a product, category, description, price, or stock.
+        </div>
+      </div>
+    </div>
+    <div class="product-chat-suggestions" aria-label="Suggested searches">
+      <button type="button" data-chat-suggestion="Lipstick under ₹500">Lipstick under ₹500</button>
+      <button type="button" data-chat-suggestion="Show me skincare">Show skincare</button>
+    </div>
+    <form id="productChatForm" class="product-chat-form">
+      <input id="productChatInput" type="text" autocomplete="off"
+        placeholder="Ask about products..." aria-label="Ask about products">
+      <button type="submit" aria-label="Send">Send</button>
+    </form>
+  </section>
+  <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authBrandTitle">
+    <div class="auth-modal-header">
+      <button type="button" id="closeAuthModal" class="close-modal-btn" aria-label="Close modal">&times;</button>
+      <div id="authBrandTitle" class="auth-brand-logo">✦ Glow Beauty</div>
+      <div class="auth-tabs" role="tablist">
+        <button id="authTabLogin" class="auth-tab active" role="tab">Login</button>
+        <button id="authTabRegister" class="auth-tab" role="tab">Register</button>
+      </div>
+    </div>
+
+    <div class="auth-modal-body">
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email Address / Mobile Number</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="e.g. beauty@glow.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+        </div>
+        <div id="loginCodeStep" class="form-group hidden">
+          <label for="loginCode" class="form-label">Email verification code</label>
+          <input type="text" id="loginCode" class="form-input" inputmode="numeric" autocomplete="one-time-code"
+            pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+          <button type="button" id="resendLoginCode" class="auth-link-button">Send a new code</button>
+        </div>
+        <div class="form-options-row">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="#" id="forgotPasswordLink">Forgot password?</a>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-auth-submit">Sign In to Glow</button>
+        <p class="auth-switch-text">New to Glow Beauty? <a href="#" id="switchRegisterLink">Create an account</a></p>
+      </form>
+
+      <div id="passwordResetFlow" class="hidden">
+        <form id="forgotPasswordForm">
+          <p class="auth-switch-text">Enter your account email. If it exists, we’ll send a reset code.</p>
+          <div class="form-group">
+            <label for="forgotEmail" class="form-label">Email Address</label>
+            <input type="email" id="forgotEmail" class="form-input" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn-auth-submit">Send reset code</button>
+        </form>
+        <form id="resetPasswordForm" class="hidden">
+          <input type="hidden" id="resetEmail">
+          <div class="form-group">
+            <label for="resetCode" class="form-label">Email reset code</label>
+            <input type="text" id="resetCode" class="form-input" inputmode="numeric" autocomplete="one-time-code"
+              pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" required>
+            <button type="button" id="resendResetCode" class="auth-link-button">Send a new code</button>
+          </div>
+          <div class="form-group">
+            <label for="newPassword" class="form-label">New Password</label>
+            <input type="password" id="newPassword" class="form-input" minlength="8" maxlength="72"
+              autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" class="form-input" minlength="8" maxlength="72"
+              autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn-auth-submit">Reset password</button>
+        </form>
+        <p class="auth-switch-text"><a href="#" id="backToLoginLink">Back to login</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label for="regName" class="form-label">Full Name</label>
+          <input type="text" id="regName" class="form-input" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Email Address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="e.g. priya@glow.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPhone" class="form-label">Mobile Number</label>
+          <input type="tel" id="regPhone" class="form-input" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Create Password</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="At least 8 characters" minlength="8"
+            required>
+        </div>
+        <button type="submit" class="btn-auth-submit">Create My Account</button>
+        <p class="auth-switch-text">Already have an account? <a href="#" id="switchLoginLink">Sign In</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       13. Floating Toast Notifications Container
+       ======================================================================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/config.js?v=20261206-deploy-config"></script>
+  <script src="js/api.js?v=20261206-csrf"></script>
+  <script src="js/products.js?v=20261205-product-images"></script>
+  <script src="js/cart.js?v=20261206-csrf"></script>
+  <script src="js/app.js?v=20261206-csrf"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.mv.db
+*.trace.db
+*.h2.db
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Backups and exports
+backups/
+exports/
+*.bak
+*.backup
+*.dump
+*.export
+*.sql.gz
+*.sql.zip
+*backup*.sql
+*dump*.sql
+*export*.sql
+
+# Local settings and duplicate project copy
+/.vscode/
+/GlowBeautySubmission/

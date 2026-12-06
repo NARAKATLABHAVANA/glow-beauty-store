@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glow Beauty | Admin Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-brand">✦ Glow Beauty</a><p class="admin-label">STORE MANAGEMENT</p>
+      <a class="admin-nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="admin-nav" href="#products">▧ <span>Products</span></a>
+      <a class="admin-nav" href="#orders">▤ <span>Orders</span></a>
+      <a class="admin-back" href="index.html">← Back to Store</a>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-header"><div><p class="admin-eyebrow">GLOW BEAUTY STORE</p><h1>Admin Dashboard</h1></div><span class="demo-badge">DEMO MODE</span></header>
+      <div class="admin-notice"><strong>Demo admin:</strong> This page is not protected by backend roles. Product edits and demo orders are stored only in this browser. Do not use real customer or payment data.</div>
+      <section id="dashboard" class="admin-section">
+        <div class="admin-section-heading"><div><p class="admin-eyebrow">OVERVIEW</p><h2>Store at a glance</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▧</span><p>Products</p><strong id="productStat">0</strong><small>Catalog items</small></article>
+          <article class="stat-card"><span class="stat-icon">▤</span><p>Demo orders</p><strong id="orderStat">0</strong><small>Saved in this browser</small></article>
+          <article class="stat-card"><span class="stat-icon">₹</span><p>Demo sales</p><strong id="salesStat">₹0</strong><small>From confirmed demo orders</small></article>
+          <article class="stat-card"><span class="stat-icon">✦</span><p>Categories</p><strong id="categoryStat">0</strong><small>Product groups</small></article>
+        </div>
+      </section>
+      <section id="products" class="admin-section admin-panel">
+        <div class="admin-section-heading"><div><p class="admin-eyebrow">CATALOG</p><h2>Products</h2></div><button id="showAddProduct" class="admin-primary-btn" type="button">＋ Add product</button></div>
+        <form id="addProductForm" class="add-product-form hidden">
+          <label>Product name<input id="newProductName" required maxlength="80" placeholder="e.g. Rose Glow Face Serum"></label>
+          <label>Brand<input id="newProductBrand" required maxlength="50" placeholder="e.g. Glow Botanicals"></label>
+          <label>Category<select id="newProductCategory"><option value="makeup">Makeup</option><option value="skincare">Skincare</option><option value="haircare">Haircare</option><option value="fragrance">Fragrance</option><option value="bath-body">Bath &amp; Body</option><option value="beauty-tools">Beauty Tools</option><option value="mens-grooming">Mens Grooming</option></select></label>
+          <label>Price (₹)<input id="newProductPrice" required type="number" min="1" step="1" placeholder="499"></label>
+          <label>Stock<input id="newProductStock" required type="number" min="0" step="1" value="10"></label>
+          <button class="admin-primary-btn" type="submit">Save product</button>
+        </form>
+        <div class="table-toolbar"><input id="productSearch" type="search" placeholder="Search products or brands..."><span id="productCountLabel"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Action</th></tr></thead><tbody id="productTableBody"></tbody></table></div>
+      </section>
+      <section id="orders" class="admin-section admin-panel">
+        <div class="admin-section-heading"><div><p class="admin-eyebrow">CHECKOUT</p><h2>Recent demo orders</h2></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody id="orderTableBody"></tbody></table></div>
+        <p class="admin-footnote">Orders appear here after completing Confirm Demo Order on the store checkout screen.</p>
+      </section>
+      <footer class="admin-footer">Glow Beauty Store · Student project dashboard · Demo data only</footer>
+    </main>
+  </div>
+  <script src="js/products.js"></script><script src="js/admin.js"></script>
+</body></html>

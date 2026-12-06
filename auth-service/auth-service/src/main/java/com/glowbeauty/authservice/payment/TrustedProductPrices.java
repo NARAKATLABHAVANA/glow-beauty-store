@@ -1,0 +1,97 @@
+package com.glowbeauty.authservice.payment;
+
+import java.util.Map;
+
+final class TrustedProductPrices {
+    private static final Map<String, Long> RUPEES_BY_PRODUCT_ID = Map.ofEntries(
+            Map.entry("prod-1", 1850L),
+            Map.entry("prod-2", 549L),
+            Map.entry("prod-3", 4350L),
+            Map.entry("prod-4", 700L),
+            Map.entry("prod-5", 6850L),
+            Map.entry("prod-6", 699L),
+            Map.entry("prod-7", 1950L),
+            Map.entry("prod-8", 799L),
+            Map.entry("prod-9", 1850L),
+            Map.entry("prod-10", 899L),
+            Map.entry("prod-11", 1450L),
+            Map.entry("prod-12", 495L),
+            Map.entry("prod-13", 499L),
+            Map.entry("prod-14", 599L),
+            Map.entry("prod-15", 699L),
+            Map.entry("prod-16", 799L),
+            Map.entry("prod-17", 899L),
+            Map.entry("prod-18", 499L),
+            Map.entry("prod-19", 599L),
+            Map.entry("prod-20", 699L),
+            Map.entry("prod-21", 799L),
+            Map.entry("prod-22", 899L),
+            Map.entry("prod-23", 399L),
+            Map.entry("prod-24", 499L),
+            Map.entry("prod-25", 599L),
+            Map.entry("prod-26", 699L),
+            Map.entry("prod-27", 799L),
+            Map.entry("prod-28", 399L),
+            Map.entry("prod-29", 499L),
+            Map.entry("prod-30", 599L),
+            Map.entry("prod-31", 349L),
+            Map.entry("prod-32", 449L),
+            Map.entry("prod-33", 549L),
+            Map.entry("prod-34", 649L),
+            Map.entry("prod-35", 749L),
+            Map.entry("prod-36", 349L),
+            Map.entry("prod-37", 449L),
+            Map.entry("prod-38", 549L),
+            Map.entry("prod-39", 649L),
+            Map.entry("prod-40", 749L),
+            Map.entry("prod-41", 349L),
+            Map.entry("prod-42", 699L),
+            Map.entry("prod-43", 799L),
+            Map.entry("prod-44", 899L),
+            Map.entry("prod-45", 999L),
+            Map.entry("prod-46", 1099L),
+            Map.entry("prod-47", 699L),
+            Map.entry("prod-48", 799L),
+            Map.entry("prod-49", 899L),
+            Map.entry("prod-50", 999L),
+            Map.entry("prod-51", 249L),
+            Map.entry("prod-52", 349L),
+            Map.entry("prod-53", 449L),
+            Map.entry("prod-54", 549L),
+            Map.entry("prod-55", 649L),
+            Map.entry("prod-56", 249L),
+            Map.entry("prod-57", 349L),
+            Map.entry("prod-58", 449L),
+            Map.entry("prod-59", 549L),
+            Map.entry("prod-60", 649L),
+            Map.entry("prod-61", 199L),
+            Map.entry("prod-62", 299L),
+            Map.entry("prod-63", 399L),
+            Map.entry("prod-64", 499L),
+            Map.entry("prod-65", 599L),
+            Map.entry("prod-66", 199L),
+            Map.entry("prod-67", 299L),
+            Map.entry("prod-68", 399L),
+            Map.entry("prod-69", 499L),
+            Map.entry("prod-70", 599L),
+            Map.entry("prod-71", 299L),
+            Map.entry("prod-72", 399L),
+            Map.entry("prod-73", 499L),
+            Map.entry("prod-74", 599L),
+            Map.entry("prod-75", 699L),
+            Map.entry("prod-76", 299L),
+            Map.entry("prod-77", 399L),
+            Map.entry("prod-78", 499L),
+            Map.entry("prod-79", 599L),
+            Map.entry("prod-80", 699L));
+
+    private TrustedProductPrices() {}
+
+    static long priceFor(String productId) {
+        Long price = RUPEES_BY_PRODUCT_ID.get(productId);
+        if (price == null) {
+            throw new IllegalArgumentException("Unknown product in cart.");
+        }
+        return price;
+    }
+}
