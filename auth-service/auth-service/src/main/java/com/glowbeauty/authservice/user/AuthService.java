@@ -4,7 +4,6 @@ import java.util.Locale;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -19,7 +18,6 @@ public class AuthService {
         this.emailCodes = emailCodes;
     }
 
-    @Transactional
     public User register(String fullName, String email, String phone, String rawPassword) {
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
         if (users.existsByEmailIgnoreCase(normalizedEmail)) {
