@@ -103,23 +103,41 @@ glow-beauty-store/
 2. Open this project folder in VS Code and choose **Go Live** on `index.html`. Do not use a `file://` address.
 3. By default, `js/config.js` is blank and the frontend uses the local API at port 8081. The session is kept in a browser cookie.
 
-## Public demo deployment (not deployed)
+## Render demo deployment (not deployed)
 
-The project has two parts: this folder is the static HTML/CSS/JavaScript storefront, and `auth-service\auth-service` is the Java 17 Spring Boot API. A public deployment also needs a managed MySQL database; the H2 file is for local development and is not durable hosting storage.
+The pushed repository root contains the static storefront and the backend module at `auth-service\auth-service`. The nested `GlowBeautySubmission` folder is excluded by the root `.gitignore`. The backend keeps its local H2 file as the default; Render should use a separate managed PostgreSQL database. No local H2 data is copied or changed by deployment configuration.
 
-1. Create a managed MySQL database with your chosen hosting provider. Keep its hostname, database name, username, and password private.
-2. Create a Java 17 backend service from `auth-service\auth-service`. Use build command `./mvnw -DskipTests package` and start command `java -jar target/auth-service-0.0.1-SNAPSHOT.jar`.
-3. In the backend service's private environment settings, configure:
-   - `SPRING_DATASOURCE_URL` as a JDBC MySQL URL using the provider's SSL connection details.
-   - `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `SPRING_DATASOURCE_DRIVER_CLASS_NAME=com.mysql.cj.jdbc.Driver`, and `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MySQLDialect`.
-   - `CORS_ALLOWED_ORIGINS` as the exact HTTPS storefront origin, with comma-separated origins only if truly needed.
-   - `SESSION_COOKIE_SECURE=true` and `SESSION_COOKIE_SAME_SITE=lax`.
-   - SMTP settings (`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`) if email login codes and password reset should work.
-   - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` only if you want checkout in the demo; use **TEST-mode** credentials only. Never put these in frontend files.
-4. Create a static-site service from the project root. It has no build step; publish the folder containing `index.html`, `css`, and `js`.
-5. After the static host gives you its HTTPS URL, add that exact origin to `CORS_ALLOWED_ORIGINS`. Put the backend's public HTTPS origin in `js/config.js` as `window.GLOW_API_BASE_URL`. If your host proxies `/api` to the backend under the same origin, leave it empty instead. Redeploy both services after changing these settings.
-6. Open the static host's public URL to try the demo. The host provides that link; no link exists until you deploy.
+### Create the backend
 
-`auth-service\auth-service\.env.example` contains placeholders only and is not loaded automatically. Enter secrets only in the backend host's private environment settings. Do not expose them in frontend code, screenshots, logs, or chat. Leave Razorpay in TEST mode and never configure live keys for this demo.
+1. In Render, create a PostgreSQL database and keep it in the same region as the backend service. Use a plan suitable for how long you need demo data to persist.
+2. Create a **Web Service** from the pushed repository and choose **Docker**.
+   - Root Directory: `auth-service/auth-service`
+   - Dockerfile Path: `Dockerfile`
+   - Use the service's generated HTTPS URL as the API origin.
+3. In the backend service's **Environment** settings, add the following. Build the JDBC URL from the database's internal host, port, and database name shown by Render; do not paste Render's `postgresql://` URL directly into the JDBC field.
+   - `SPRING_DATASOURCE_URL=jdbc:postgresql://<internal-host>:5432/<database-name>`
+   - `SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver`
+   - `SPRING_DATASOURCE_USERNAME=<Render database username>`
+   - `SPRING_DATASOURCE_PASSWORD=<Render database password>`
+   - `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect`
+   - `SESSION_COOKIE_SECURE=true`
+   - `SESSION_COOKIE_SAME_SITE=none`
+   - `CORS_ALLOWED_ORIGINS=https://<your-static-site>.onrender.com` (set this after creating the static site)
+   - Do not set `PORT`; Render supplies it and Spring Boot already reads it.
+4. If email-code registration and password reset should work, add `MAIL_HOST`, `MAIL_PORT=587`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, `MAIL_SMTP_AUTH=true`, and `MAIL_SMTP_STARTTLS_ENABLE=true` using your email provider's values. Keep credentials only in Render's backend environment.
+5. To enable online checkout, add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` using **Razorpay TEST-mode credentials only**. The key ID must start with `rzp_test_`. If you omit them, online checkout remains unavailable; COD is separate. Never add either key to the static site.
 
-State-changing requests now require a session-bound CSRF token from `GET /api/csrf`; the frontend obtains and sends it automatically, including after sign-in and sign-out. Use HTTPS and a narrowly scoped CORS origin; do not use wildcard public origins. Session cookies work most reliably when frontend and API are on the same site (for example, sibling subdomains). Configure the hosting environment and verify the CSRF tests before opening the demo publicly.
+### Create the frontend
+
+1. Create a **Static Site** from the same repository and branch.
+   - Root Directory: leave blank (repository root)
+   - Build Command: `node scripts/render-static-build.js`
+   - Publish Directory: `dist`
+2. In the static site's **Environment** settings, set `GLOW_API_BASE_URL` to the backend's HTTPS origin only, for example `https://<your-api-service>.onrender.com`. This is a public URL, not a secret; the build script writes it into the generated frontend configuration.
+3. Set the backend's `CORS_ALLOWED_ORIGINS` to the exact HTTPS origin Render assigns to the static site. Save/redeploy the backend after setting it.
+
+Render's initial deployment is not performed by these instructions. After both services are deployed, test registration, cookies/CSRF, and checkout only with test settings. Keep the existing local H2 database and its backups outside the repository; the new Render database starts separately and does not contain local records.
+
+`auth-service\auth-service\.env.example` contains placeholders only and is not loaded automatically. Keep real values in the backend service's private Render environment settings. Razorpay must remain TEST mode; never configure live keys for this demo.
+
+State-changing requests require a session-bound CSRF token from `GET /api/csrf`; the frontend obtains and sends it automatically, including after sign-in and sign-out. Use HTTPS and only the exact storefront origin in CORS.

@@ -16,6 +16,7 @@
 # Backups and exports
 backups/
 exports/
+/dist/
 *.bak
 *.backup
 *.dump
