@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -45,44 +44,19 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<CodeResponse> register(@Valid @RequestBody RegisterRequest request) {
-        authService.register(request.fullName(), request.email(), request.phone(), request.password());
-        return ResponseEntity.accepted().body(new CodeResponse("A verification code has been sent to your email."));
-    }
-
-    @PostMapping("/register/verify")
-    public AuthResponse verifyRegistration(@Valid @RequestBody RegisterVerifyRequest request,
-                                           HttpServletRequest httpRequest,
-                                           HttpServletResponse httpResponse) {
-        requireValidCode(emailCodes.verifyRegistrationCode(request.email(), request.code()));
-        Authentication authentication = authenticate(request.email(), request.password());
+    public AuthResponse register(@Valid @RequestBody RegisterRequest request,
+                                 HttpServletRequest httpRequest,
+                                 HttpServletResponse httpResponse) {
+        User user = authService.register(request.fullName(), request.email(), request.phone(), request.password());
+        Authentication authentication = authenticate(user.getEmail(), request.password());
         saveLogin(authentication, httpRequest, httpResponse);
-        User user = (User) authentication.getPrincipal();
-        return new AuthResponse(user.getId(), user.getFullName(), user.getEmail(), "Email verified. You are signed in.");
-    }
-
-    @PostMapping("/register/resend")
-    public CodeResponse resendRegistrationCode(@Valid @RequestBody ForgotPasswordRequest request) {
-        emailCodes.resendRegistrationCode(request.email());
-        return new CodeResponse("If the account is awaiting verification, a new code has been sent.");
+        return new AuthResponse(user.getId(), user.getFullName(), user.getEmail(), "Account created. You are signed in.");
     }
 
     @PostMapping("/login")
-    public CodeResponse login(@Valid @RequestBody LoginRequest request) {
-        Authentication authentication = authenticate(request.email(), request.password());
-        User user = (User) authentication.getPrincipal();
-        emailCodes.sendLoginCode(user);
-        return new CodeResponse("A sign-in code has been sent to your email.");
-    }
-
-    @PostMapping("/login/verify")
-    public AuthResponse verifyLogin(@Valid @RequestBody LoginVerifyRequest request,
-                                    HttpServletRequest httpRequest,
-                                    HttpServletResponse httpResponse) {
-        EmailCodeService.VerificationResult result =
-                emailCodes.verifyLoginCode(request.email(), request.code());
-        requireValidCode(result);
-
+    public AuthResponse login(@Valid @RequestBody LoginRequest request,
+                              HttpServletRequest httpRequest,
+                              HttpServletResponse httpResponse) {
         Authentication authentication = authenticate(request.email(), request.password());
         saveLogin(authentication, httpRequest, httpResponse);
         User user = (User) authentication.getPrincipal();

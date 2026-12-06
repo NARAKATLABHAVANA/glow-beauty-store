@@ -429,18 +429,12 @@ function initAuthModal() {
   const tabRegister = document.getElementById('authTabRegister');
   const formLogin = document.getElementById('loginForm');
   const formRegister = document.getElementById('registerForm');
-  const registerCodeStep = document.getElementById('registerCodeStep');
-  const registerCodeInput = document.getElementById('registerCode');
   const registerSubmitBtn = document.getElementById('registerSubmitBtn');
   const authTabs = document.querySelector('.auth-tabs');
   const passwordResetFlow = document.getElementById('passwordResetFlow');
-  const loginCodeStep = document.getElementById('loginCodeStep');
-  const loginCodeInput = document.getElementById('loginCode');
   const loginSubmitBtn = document.getElementById('loginSubmitBtn');
   const forgotPasswordForm = document.getElementById('forgotPasswordForm');
   const resetPasswordForm = document.getElementById('resetPasswordForm');
-  let loginChallengeStarted = false;
-  let registrationChallengeStarted = false;
 
   function openAuth(mode = 'login') {
     if (!authModal || !authOverlay) return;
@@ -482,19 +476,11 @@ function initAuthModal() {
   }
 
   function resetLoginStage() {
-    loginChallengeStarted = false;
-    loginCodeStep.classList.add('hidden');
-    loginCodeInput.required = false;
-    loginCodeInput.value = '';
     loginSubmitBtn.textContent = 'Sign In to Glow';
   }
 
   function resetRegistrationStage() {
-    registrationChallengeStarted = false;
-    registerCodeStep.classList.add('hidden');
-    registerCodeInput.required = false;
-    registerCodeInput.value = '';
-    registerSubmitBtn.textContent = 'Create Account & Send Code';
+    registerSubmitBtn.textContent = 'Create Account';
   }
 
   openLoginBtns.forEach(btn => btn.addEventListener('click', (e) => {
@@ -650,22 +636,7 @@ function initAuthModal() {
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
       try {
-        if (!loginChallengeStarted) {
-          const result = await authRequest('login', { email, password });
-          loginChallengeStarted = true;
-          loginCodeStep.classList.remove('hidden');
-          loginCodeInput.required = true;
-          loginSubmitBtn.textContent = 'Verify & Sign In';
-          loginCodeInput.focus();
-          window.showToast(result.message);
-          return;
-        }
-
-        const account = await authRequest('login/verify', {
-          email,
-          password,
-          code: loginCodeInput.value.trim()
-        });
+        const account = await authRequest('login', { email, password });
         updateAccountButtons(account);
         closeAuth();
         formLogin.reset();
@@ -676,17 +647,6 @@ function initAuthModal() {
       }
     });
   }
-
-  document.getElementById('resendLoginCode').addEventListener('click', async () => {
-    try {
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const result = await authRequest('login', { email, password });
-      window.showToast(result.message);
-    } catch (error) {
-      window.showToast(error.message, 'error');
-    }
-  });
 
   forgotPasswordForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -748,58 +708,20 @@ function initAuthModal() {
       const phone = document.getElementById('regPhone').value.trim();
       const password = document.getElementById('regPassword').value;
       try {
-        if (!registrationChallengeStarted) {
-          const result = await authRequest('register', { fullName, email, phone, password });
-          registrationChallengeStarted = true;
-          registerCodeStep.classList.remove('hidden');
-          registerCodeInput.required = true;
-          registerSubmitBtn.textContent = 'Verify Email & Create Account';
-          registerCodeInput.focus();
-          window.showToast(result.message);
-          return;
-        }
-
-        const account = await authRequest('register/verify', {
-          email,
-          password,
-          code: registerCodeInput.value.trim()
-        });
+        const account = await authRequest('register', { fullName, email, phone, password });
         updateAccountButtons(account);
         closeAuth();
         formRegister.reset();
         resetRegistrationStage();
         window.showToast(`Welcome to Glow Beauty, ${account.fullName}!`);
       } catch (error) {
-        if (error.message.includes('HTTP 409 Conflict')) {
-          registrationChallengeStarted = true;
-          registerCodeStep.classList.remove('hidden');
-          registerCodeInput.required = true;
-          registerSubmitBtn.textContent = 'Verify Email & Create Account';
-          window.showToast('Account already exists. If it is not verified, click Send a new code. Otherwise, sign in.', 'error');
-        } else {
-          window.showToast(error.message, 'error');
-        }
+        window.showToast(error.message, 'error');
       } finally {
         registerSubmitBtn.disabled = false;
       }
     });
   }
 
-  const resendRegisterCodeButton = document.getElementById('resendRegisterCode');
-  resendRegisterCodeButton.addEventListener('click', async () => {
-    if (resendRegisterCodeButton.disabled) return;
-    resendRegisterCodeButton.disabled = true;
-    try {
-      const result = await authRequest('register/resend', {
-        email: document.getElementById('regEmail').value.trim()
-      });
-      window.showToast(result.message);
-    } catch (error) {
-      window.showToast(error.message, 'error');
-    } finally {
-      resendRegisterCodeButton.disabled = false;
-    }
-  });
   // Escape key closes auth modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && authModal && authModal.classList.contains('open')) {
