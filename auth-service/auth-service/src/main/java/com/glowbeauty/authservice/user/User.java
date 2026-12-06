@@ -32,15 +32,23 @@ public class User implements UserDetails {
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
+    @Column(name = "email_verified")
+    private Boolean emailVerified = true;
+
     protected User() {
         // JPA needs a no-argument constructor to load rows from MySQL.
     }
 
     public User(String fullName, String email, String phone, String passwordHash) {
+        this(fullName, email, phone, passwordHash, true);
+    }
+
+    public User(String fullName, String email, String phone, String passwordHash, boolean emailVerified) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
         this.passwordHash = passwordHash;
+        this.emailVerified = emailVerified;
     }
 
     public Long getId() { return id; }
@@ -48,6 +56,7 @@ public class User implements UserDetails {
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
     public void updatePasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public void markEmailVerified() { this.emailVerified = true; }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -70,5 +79,5 @@ public class User implements UserDetails {
     public boolean isCredentialsNonExpired() { return true; }
 
     @Override
-    public boolean isEnabled() { return true; }
+    public boolean isEnabled() { return emailVerified == null || emailVerified; }
 }

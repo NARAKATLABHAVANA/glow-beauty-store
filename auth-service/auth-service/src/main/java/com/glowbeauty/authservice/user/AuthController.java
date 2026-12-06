@@ -45,14 +45,26 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request,
-                                                  HttpServletRequest httpRequest,
-                                                  HttpServletResponse httpResponse) {
-        User user = authService.register(request.fullName(), request.email(), request.phone(), request.password());
+    public ResponseEntity<CodeResponse> register(@Valid @RequestBody RegisterRequest request) {
+        authService.register(request.fullName(), request.email(), request.phone(), request.password());
+        return ResponseEntity.accepted().body(new CodeResponse("A verification code has been sent to your email."));
+    }
+
+    @PostMapping("/register/verify")
+    public AuthResponse verifyRegistration(@Valid @RequestBody RegisterVerifyRequest request,
+                                           HttpServletRequest httpRequest,
+                                           HttpServletResponse httpResponse) {
+        requireValidCode(emailCodes.verifyRegistrationCode(request.email(), request.code()));
         Authentication authentication = authenticate(request.email(), request.password());
         saveLogin(authentication, httpRequest, httpResponse);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new AuthResponse(user.getId(), user.getFullName(), user.getEmail(), "Account created and signed in."));
+        User user = (User) authentication.getPrincipal();
+        return new AuthResponse(user.getId(), user.getFullName(), user.getEmail(), "Email verified. You are signed in.");
+    }
+
+    @PostMapping("/register/resend")
+    public CodeResponse resendRegistrationCode(@Valid @RequestBody ForgotPasswordRequest request) {
+        emailCodes.resendRegistrationCode(request.email());
+        return new CodeResponse("If the account is awaiting verification, a new code has been sent.");
     }
 
     @PostMapping("/login")

@@ -23,6 +23,11 @@ public final class AuthDtos {
             @NotBlank @Size(max = 72) String password,
             @NotBlank @Pattern(regexp = "[0-9]{6}") String code) {}
 
+    public record RegisterVerifyRequest(
+            @NotBlank @Email @Size(max = 254) String email,
+            @NotBlank @Size(max = 72) String password,
+            @NotBlank @Pattern(regexp = "[0-9]{6}") String code) {}
+
     public record ForgotPasswordRequest(
             @NotBlank @Email @Size(max = 254) String email) {}
 

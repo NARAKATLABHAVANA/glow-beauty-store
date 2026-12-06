@@ -423,6 +423,9 @@ function initAuthModal() {
   const tabRegister = document.getElementById('authTabRegister');
   const formLogin = document.getElementById('loginForm');
   const formRegister = document.getElementById('registerForm');
+  const registerCodeStep = document.getElementById('registerCodeStep');
+  const registerCodeInput = document.getElementById('registerCode');
+  const registerSubmitBtn = document.getElementById('registerSubmitBtn');
   const authTabs = document.querySelector('.auth-tabs');
   const passwordResetFlow = document.getElementById('passwordResetFlow');
   const loginCodeStep = document.getElementById('loginCodeStep');
@@ -431,6 +434,7 @@ function initAuthModal() {
   const forgotPasswordForm = document.getElementById('forgotPasswordForm');
   const resetPasswordForm = document.getElementById('resetPasswordForm');
   let loginChallengeStarted = false;
+  let registrationChallengeStarted = false;
 
   function openAuth(mode = 'login') {
     if (!authModal || !authOverlay) return;
@@ -467,6 +471,7 @@ function initAuthModal() {
       formRegister.classList.remove('hidden');
       formLogin.classList.add('hidden');
       resetLoginStage();
+      resetRegistrationStage();
     }
   }
 
@@ -476,6 +481,14 @@ function initAuthModal() {
     loginCodeInput.required = false;
     loginCodeInput.value = '';
     loginSubmitBtn.textContent = 'Sign In to Glow';
+  }
+
+  function resetRegistrationStage() {
+    registrationChallengeStarted = false;
+    registerCodeStep.classList.add('hidden');
+    registerCodeInput.required = false;
+    registerCodeInput.value = '';
+    registerSubmitBtn.textContent = 'Create Account & Send Code';
   }
 
   openLoginBtns.forEach(btn => btn.addEventListener('click', (e) => {
@@ -538,8 +551,12 @@ function initAuthModal() {
     'Too many incorrect codes. Request a new code later.',
     'Please wait before requesting another code.',
     'Too many code requests. Try again later.',
-    'Email is not configured. Set MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, and MAIL_FROM.',
-    'Email could not be sent. Check the MAIL_* settings and try again.'
+    'Email is not configured. Set RESEND_API_KEY and MAIL_FROM, or complete the MAIL_* SMTP settings.',
+    'Email could not be sent. Check the MAIL_* settings and try again.',
+    'Email could not be prepared. Please try again.',
+    'Email provider rejected the message. Check the email provider settings.',
+    'Email provider could not be reached. Please try again.',
+    'Email sending was interrupted. Please try again.'
   ]);
   const httpStatusNames = {
     400: 'Bad Request',
@@ -723,16 +740,43 @@ function initAuthModal() {
       const phone = document.getElementById('regPhone').value.trim();
       const password = document.getElementById('regPassword').value;
       try {
-        const account = await authRequest('register', { fullName, email, phone, password });
+        if (!registrationChallengeStarted) {
+          const result = await authRequest('register', { fullName, email, phone, password });
+          registrationChallengeStarted = true;
+          registerCodeStep.classList.remove('hidden');
+          registerCodeInput.required = true;
+          registerSubmitBtn.textContent = 'Verify Email & Create Account';
+          registerCodeInput.focus();
+          window.showToast(result.message);
+          return;
+        }
+
+        const account = await authRequest('register/verify', {
+          email,
+          password,
+          code: registerCodeInput.value.trim()
+        });
         updateAccountButtons(account);
         closeAuth();
         formRegister.reset();
+        resetRegistrationStage();
         window.showToast(`Welcome to Glow Beauty, ${account.fullName}!`);
       } catch (error) {
         window.showToast(error.message, 'error');
       }
     });
   }
+
+  document.getElementById('resendRegisterCode').addEventListener('click', async () => {
+    try {
+      const result = await authRequest('register/resend', {
+        email: document.getElementById('regEmail').value.trim()
+      });
+      window.showToast(result.message);
+    } catch (error) {
+      window.showToast(error.message, 'error');
+    }
+  });
   // Escape key closes auth modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && authModal && authModal.classList.contains('open')) {

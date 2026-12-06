@@ -672,7 +672,13 @@
           <input type="password" id="regPassword" class="form-input" placeholder="At least 8 characters" minlength="8"
             required>
         </div>
-        <button type="submit" class="btn-auth-submit">Create My Account</button>
+        <div id="registerCodeStep" class="form-group hidden">
+          <label for="registerCode" class="form-label">Email verification code</label>
+          <input type="text" id="registerCode" class="form-input" inputmode="numeric" autocomplete="one-time-code"
+            pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+          <button type="button" id="resendRegisterCode" class="auth-link-button">Send a new code</button>
+        </div>
+        <button type="submit" id="registerSubmitBtn" class="btn-auth-submit">Create Account &amp; Send Code</button>
         <p class="auth-switch-text">Already have an account? <a href="#" id="switchLoginLink">Sign In</a></p>
       </form>
     </div>
@@ -689,7 +695,7 @@
   <script src="js/api.js?v=20261206-csrf"></script>
   <script src="js/products.js?v=20261205-product-images"></script>
   <script src="js/cart.js?v=20261206-csrf"></script>
-  <script src="js/app.js?v=20261206-csrf"></script>
+  <script src="js/app.js?v=20261206-email-verification"></script>
 
 </body>
 

@@ -11,10 +11,12 @@ import org.springframework.web.server.ResponseStatusException;
 public class AuthService {
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final EmailCodeService emailCodes;
 
-    public AuthService(UserRepository users, PasswordEncoder passwordEncoder) {
+    public AuthService(UserRepository users, PasswordEncoder passwordEncoder, EmailCodeService emailCodes) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.emailCodes = emailCodes;
     }
 
     @Transactional
@@ -27,7 +29,9 @@ public class AuthService {
         String normalizedPhone = phone == null || phone.isBlank() ? null : phone.trim();
         String normalizedName = fullName.trim();
         // Store only a one-way BCrypt hash, never the original password.
-        return users.save(new User(normalizedName, normalizedEmail, normalizedPhone,
-                passwordEncoder.encode(rawPassword)));
+        User pendingUser = users.save(new User(normalizedName, normalizedEmail, normalizedPhone,
+                passwordEncoder.encode(rawPassword), false));
+        emailCodes.sendRegistrationCode(pendingUser);
+        return pendingUser;
     }
 }

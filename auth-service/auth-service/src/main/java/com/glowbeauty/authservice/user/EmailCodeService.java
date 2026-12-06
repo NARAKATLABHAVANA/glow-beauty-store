@@ -39,6 +39,18 @@ public class EmailCodeService {
     }
 
     @Transactional
+    public void sendRegistrationCode(User user) {
+        issue(user, EmailCodePurpose.REGISTRATION);
+    }
+
+    @Transactional
+    public void resendRegistrationCode(String email) {
+        users.findByEmailIgnoreCase(email.trim())
+                .filter(user -> !user.isEnabled())
+                .ifPresent(user -> issue(user, EmailCodePurpose.REGISTRATION));
+    }
+
+    @Transactional
     public void sendLoginCode(User user) {
         issue(user, EmailCodePurpose.LOGIN);
     }
@@ -55,6 +67,18 @@ public class EmailCodeService {
         Optional<User> user = users.findByEmailIgnoreCase(email.trim());
         return user.map(value -> verify(value, EmailCodePurpose.LOGIN, code))
                 .orElse(VerificationResult.INVALID);
+    }
+
+    @Transactional
+    public VerificationResult verifyRegistrationCode(String email, String code) {
+        Optional<User> user = users.findByEmailIgnoreCase(email.trim());
+        if (user.isEmpty() || user.get().isEnabled()) return VerificationResult.INVALID;
+        VerificationResult result = verify(user.get(), EmailCodePurpose.REGISTRATION, code);
+        if (result == VerificationResult.VERIFIED) {
+            user.get().markEmailVerified();
+            users.save(user.get());
+        }
+        return result;
     }
 
     @Transactional
