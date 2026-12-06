@@ -335,7 +335,60 @@ function makeUniqueProductArtwork(product, index) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-const usedProductImages = new Set();
+// Free Unsplash photos used when the demo catalog repeats a stock image.
+// Keep these as photographs so repeated catalog entries never turn into
+// generated bottle illustrations that look like missing product photos.
+const productPhotoPools = {
+  makeup: [
+    'https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1523634118614-82b2685ee3df?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1712637008759-0ccb48880a38?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1569385210018-127685230669?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1687716432528-5c76e34b83c4?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1653784097013-786a8965ea3b?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1631730486547-77184f324d8f?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1764333746618-6285bf70db23?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80'
+  ],
+  skincare: [
+    'https://images.unsplash.com/photo-1764656424627-1fa7e5e7c2ed?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1770732766528-d0e9fd0df233?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1777450793530-99a0e7b7fc53?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1781343219404-3763ac92c6d3?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1772987714654-2df39af2c658?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1777840347880-747242e0db00?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1770880686215-7c53dbcd26b7?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80'
+  ],
+  fragrance: [
+    'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1714218723982-95803a4b23d1?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1563443604599-82c3870eeb7b?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1763631403216-8d193008481e?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1709100198813-b43c16cfee95?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1739190940453-20900e9d18fb?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1617943539287-d6fe110ac7ad?auto=format&fit=crop&w=600&q=80'
+  ],
+  tools: [
+    'https://images.unsplash.com/photo-1553380155-da0ccd2e55e0?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1641264024456-4a408fc8f7c5?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1569385210018-127685230669?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80'
+  ],
+  grooming: [
+    'https://images.unsplash.com/photo-1772987714654-2df39af2c658?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1770880686215-7c53dbcd26b7?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1562731789-8324cbe28333?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80'
+  ]
+};
+
+const categoryPhotoIndexes = Object.fromEntries(Object.keys(productPhotoPools).map(category => [category, 0]));
+const seenCatalogPhotos = new Set();
 
 function normalizeProductCatalog(list) {
   return list.map((product, index) => {
@@ -344,18 +397,33 @@ function normalizeProductCatalog(list) {
       : 8 + ((index * 7) % 43);
     const sourceImage = originalProductImages.get(product.id) || product.image;
     const hasOriginalImage = originalProductImages.has(product.id);
-    const isRepeatedImage = usedProductImages.has(sourceImage);
-    const image = isRepeatedImage ? makeUniqueProductArtwork(product, index) : sourceImage;
-    usedProductImages.add(image);
+    const isRepeatedImage = seenCatalogPhotos.has(sourceImage);
+    seenCatalogPhotos.add(sourceImage);
+    const category = String(product.category || '').toLowerCase();
+    const poolKey = category === 'fragrance'
+      ? 'fragrance'
+      : category === 'beauty-tools'
+        ? 'tools'
+        : category === 'mens-grooming' || category === 'haircare' || category === 'bath-body'
+          ? 'grooming'
+          : category === 'skincare'
+            ? 'skincare'
+            : 'makeup';
+    const pool = productPhotoPools[poolKey];
+    const poolIndex = categoryPhotoIndexes[poolKey]++;
+    const image = hasOriginalImage && !isRepeatedImage && product.id !== 'prod-79'
+      ? sourceImage
+      : pool[poolIndex % pool.length];
 
     return {
       ...product,
       stock,
       image,
       imageUrls: [image],
+      fallbackPhotoUrls: pool.filter(photoUrl => photoUrl !== image),
       imagePath: image,
-      imageStatus: isRepeatedImage ? 'unique-product-art' : (hasOriginalImage ? 'reference-photo' : product.imageStatus),
-      imageIsPlaceholder: isRepeatedImage ? false : (hasOriginalImage ? false : product.imageIsPlaceholder)
+      imageStatus: 'reference-photo',
+      imageIsPlaceholder: false
     };
   });
 }

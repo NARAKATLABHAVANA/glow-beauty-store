@@ -195,6 +195,7 @@ function renderProducts(items) {
     const card = image.closest('.product-card');
     const product = items.find(item => item.id === card.dataset.id);
     const photoNotice = card.querySelector('.placeholder-image-label');
+    let fallbackPhotoIndex = 0;
     if (!product) return;
     image.addEventListener('load', () => {
       if (image.naturalWidth > 0 && !image.src.startsWith('data:image/')) {
@@ -202,6 +203,11 @@ function renderProducts(items) {
       }
     });
     image.addEventListener('error', () => {
+      const fallbacks = Array.isArray(product.fallbackPhotoUrls) ? product.fallbackPhotoUrls : [];
+      if (fallbackPhotoIndex < fallbacks.length) {
+        image.src = fallbacks[fallbackPhotoIndex++];
+        return;
+      }
       image.src = makeMissingPhotoCard(product);
       image.alt = `Product photo needed for ${product.name}`;
     });
