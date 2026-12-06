@@ -741,6 +741,8 @@ function initAuthModal() {
   if (formRegister) {
     formRegister.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (registerSubmitBtn.disabled) return;
+      registerSubmitBtn.disabled = true;
       const fullName = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
@@ -768,12 +770,25 @@ function initAuthModal() {
         resetRegistrationStage();
         window.showToast(`Welcome to Glow Beauty, ${account.fullName}!`);
       } catch (error) {
-        window.showToast(error.message, 'error');
+        if (error.message.includes('HTTP 409 Conflict')) {
+          registrationChallengeStarted = true;
+          registerCodeStep.classList.remove('hidden');
+          registerCodeInput.required = true;
+          registerSubmitBtn.textContent = 'Verify Email & Create Account';
+          window.showToast('Account already exists. If it is not verified, click Send a new code. Otherwise, sign in.', 'error');
+        } else {
+          window.showToast(error.message, 'error');
+        }
+      } finally {
+        registerSubmitBtn.disabled = false;
       }
     });
   }
 
-  document.getElementById('resendRegisterCode').addEventListener('click', async () => {
+  const resendRegisterCodeButton = document.getElementById('resendRegisterCode');
+  resendRegisterCodeButton.addEventListener('click', async () => {
+    if (resendRegisterCodeButton.disabled) return;
+    resendRegisterCodeButton.disabled = true;
     try {
       const result = await authRequest('register/resend', {
         email: document.getElementById('regEmail').value.trim()
@@ -781,6 +796,8 @@ function initAuthModal() {
       window.showToast(result.message);
     } catch (error) {
       window.showToast(error.message, 'error');
+    } finally {
+      resendRegisterCodeButton.disabled = false;
     }
   });
   // Escape key closes auth modal

@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -117,7 +119,21 @@ public class EmailCodeService {
         }
 
         challenges.save(challenge);
-        sender.send(user.getEmail(), code, purpose);
+        sendAfterCommit(user.getEmail(), code, purpose);
+    }
+
+    private void sendAfterCommit(String email, String code, EmailCodePurpose purpose) {
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            sender.send(email, code, purpose);
+            return;
+        }
+
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                sender.send(email, code, purpose);
+            }
+        });
     }
 
     private VerificationResult verify(User user, EmailCodePurpose purpose, String code) {
